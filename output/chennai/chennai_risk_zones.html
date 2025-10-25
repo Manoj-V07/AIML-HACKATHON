@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_72f9f85f7489283a8b1394f51f1e3e8c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    bottom: 50px; left: 50px; width: 150px; height: 120px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px">
+            <b>Risk Levels:</b><br>
+            <i style="background:green;width:20px;height:10px;display:inline-block;"></i> Low<br>
+            <i style="background:orange;width:20px;height:10px;display:inline-block;"></i> Medium<br>
+            <i style="background:red;width:20px;height:10px;display:inline-block;"></i> High
+        </div>
+        
+    
+        <div style="position: fixed; 
+                    top: 10px; left: 50px; width: 400px; height: 60px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:16px; padding: 10px">
+            <b>SafeTrack: Risk Zone Map</b><br>
+            City: Chennai | Grid Cells: 108
+        </div>
+        
+    
+            <div class="folium-map" id="map_72f9f85f7489283a8b1394f51f1e3e8c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_72f9f85f7489283a8b1394f51f1e3e8c = L.map(
+                "map_72f9f85f7489283a8b1394f51f1e3e8c",
+                {
+                    center: [13.026944444444446, 80.21879629629629],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5086d9e9087ff9f46b47431ab8cd7197 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5086d9e9087ff9f46b47431ab8cd7197.addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+            var rectangle_d7cdbd60b2253963b94b35b868163035 = L.rectangle(
+                [[12.905, 80.185], [12.915000000000001, 80.195]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f3980ee9bdca819413036b591c8597ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfa968a34efa9a276462190aa649b827 = $(`<div id="html_cfa968a34efa9a276462190aa649b827" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 3</div>`)[0];
+                popup_f3980ee9bdca819413036b591c8597ee.setContent(html_cfa968a34efa9a276462190aa649b827);
+            
+        
+
+        rectangle_d7cdbd60b2253963b94b35b868163035.bindPopup(popup_f3980ee9bdca819413036b591c8597ee)
+        ;
+
+        
+    
+    
+            var rectangle_47e4b906f9d5fc519046e1c2f71906b6 = L.rectangle(
+                [[12.905, 80.19500000000001], [12.915000000000001, 80.205]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_17c00104d984fdcfaa0ebc89ee7babc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_977fe296bbe413ac58ad1b72ef4e6ebe = $(`<div id="html_977fe296bbe413ac58ad1b72ef4e6ebe" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 2</div>`)[0];
+                popup_17c00104d984fdcfaa0ebc89ee7babc2.setContent(html_977fe296bbe413ac58ad1b72ef4e6ebe);
+            
+        
+
+        rectangle_47e4b906f9d5fc519046e1c2f71906b6.bindPopup(popup_17c00104d984fdcfaa0ebc89ee7babc2)
+        ;
+
+        
+    
+    
+            var rectangle_14d13ae6000751327dfe056a547484c0 = L.rectangle(
+                [[12.905, 80.215], [12.915000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c29fcfe3ce2198b16bba829ad0659445 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_22f81ef3b75397fcc3c7c15e983d00e2 = $(`<div id="html_22f81ef3b75397fcc3c7c15e983d00e2" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 2</div>`)[0];
+                popup_c29fcfe3ce2198b16bba829ad0659445.setContent(html_22f81ef3b75397fcc3c7c15e983d00e2);
+            
+        
+
+        rectangle_14d13ae6000751327dfe056a547484c0.bindPopup(popup_c29fcfe3ce2198b16bba829ad0659445)
+        ;
+
+        
+    
+    
+            var rectangle_619d1576ade77e4b903622c90118c522 = L.rectangle(
+                [[12.905, 80.22500000000001], [12.915000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_a85df6b269a0e6f7c272e3c5e3046733 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c582fa2bb885edb86bfbbfafa71a059 = $(`<div id="html_1c582fa2bb885edb86bfbbfafa71a059" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 4</div>`)[0];
+                popup_a85df6b269a0e6f7c272e3c5e3046733.setContent(html_1c582fa2bb885edb86bfbbfafa71a059);
+            
+        
+
+        rectangle_619d1576ade77e4b903622c90118c522.bindPopup(popup_a85df6b269a0e6f7c272e3c5e3046733)
+        ;
+
+        
+    
+    
+            var rectangle_8744e6ca92cb5d064a87306899fbfc36 = L.rectangle(
+                [[12.915, 80.09500000000001], [12.925, 80.105]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_6463a849627863cd9d43a734ed28daf4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f54865f286f495a9f6cb483a2bacbf87 = $(`<div id="html_f54865f286f495a9f6cb483a2bacbf87" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 25</div>`)[0];
+                popup_6463a849627863cd9d43a734ed28daf4.setContent(html_f54865f286f495a9f6cb483a2bacbf87);
+            
+        
+
+        rectangle_8744e6ca92cb5d064a87306899fbfc36.bindPopup(popup_6463a849627863cd9d43a734ed28daf4)
+        ;
+
+        
+    
+    
+            var rectangle_5be30b2e996de1f9b9e1e8ea9d9d5233 = L.rectangle(
+                [[12.915, 80.185], [12.925, 80.195]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_9349e52e1d5dd35533ca0be324c9b95b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_561d50ddf11b121c7264bf4a108cc6ba = $(`<div id="html_561d50ddf11b121c7264bf4a108cc6ba" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 53</div>`)[0];
+                popup_9349e52e1d5dd35533ca0be324c9b95b.setContent(html_561d50ddf11b121c7264bf4a108cc6ba);
+            
+        
+
+        rectangle_5be30b2e996de1f9b9e1e8ea9d9d5233.bindPopup(popup_9349e52e1d5dd35533ca0be324c9b95b)
+        ;
+
+        
+    
+    
+            var rectangle_f6eae52ac3fedac97c8475c8e5f83bbb = L.rectangle(
+                [[12.915, 80.19500000000001], [12.925, 80.205]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c268f50ea13e46fa59b2ba9b9b906773 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f8c3cf249fbc962fe502b169f08bb0b = $(`<div id="html_4f8c3cf249fbc962fe502b169f08bb0b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 12</div>`)[0];
+                popup_c268f50ea13e46fa59b2ba9b9b906773.setContent(html_4f8c3cf249fbc962fe502b169f08bb0b);
+            
+        
+
+        rectangle_f6eae52ac3fedac97c8475c8e5f83bbb.bindPopup(popup_c268f50ea13e46fa59b2ba9b9b906773)
+        ;
+
+        
+    
+    
+            var rectangle_566511227c8c31c50adf3a9dc07c88ae = L.rectangle(
+                [[12.924999999999999, 80.09500000000001], [12.935, 80.105]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_53b99f033ea5f532ced8a4e5e8f1bcf9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_034599f48d7e0b3133b98ef467d85c5f = $(`<div id="html_034599f48d7e0b3133b98ef467d85c5f" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 25</div>`)[0];
+                popup_53b99f033ea5f532ced8a4e5e8f1bcf9.setContent(html_034599f48d7e0b3133b98ef467d85c5f);
+            
+        
+
+        rectangle_566511227c8c31c50adf3a9dc07c88ae.bindPopup(popup_53b99f033ea5f532ced8a4e5e8f1bcf9)
+        ;
+
+        
+    
+    
+            var rectangle_2f3c91194e99ebb0906b0b8cbaaf779c = L.rectangle(
+                [[12.924999999999999, 80.22500000000001], [12.935, 80.235]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_885262f090682da22f043c42b28cc47e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6299304e3b8a8fbdaaec6ade6c0472c = $(`<div id="html_f6299304e3b8a8fbdaaec6ade6c0472c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 1</div>`)[0];
+                popup_885262f090682da22f043c42b28cc47e.setContent(html_f6299304e3b8a8fbdaaec6ade6c0472c);
+            
+        
+
+        rectangle_2f3c91194e99ebb0906b0b8cbaaf779c.bindPopup(popup_885262f090682da22f043c42b28cc47e)
+        ;
+
+        
+    
+    
+            var rectangle_285061f0934c05db46d48e08c41ab637 = L.rectangle(
+                [[12.924999999999999, 80.235], [12.935, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_17f7c272ac5db1ad0badfd9c24d87a0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb7190864ab0c60776f74a5d59758c05 = $(`<div id="html_cb7190864ab0c60776f74a5d59758c05" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 2</div>`)[0];
+                popup_17f7c272ac5db1ad0badfd9c24d87a0f.setContent(html_cb7190864ab0c60776f74a5d59758c05);
+            
+        
+
+        rectangle_285061f0934c05db46d48e08c41ab637.bindPopup(popup_17f7c272ac5db1ad0badfd9c24d87a0f)
+        ;
+
+        
+    
+    
+            var rectangle_a719e857df87e94f5134955e89cb1627 = L.rectangle(
+                [[12.934999999999999, 80.22500000000001], [12.945, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_6b1fc1b0724fd86eb57b841f57b041cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d020d7498a4c2372e87f61acb9732e84 = $(`<div id="html_d020d7498a4c2372e87f61acb9732e84" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 32</div>`)[0];
+                popup_6b1fc1b0724fd86eb57b841f57b041cf.setContent(html_d020d7498a4c2372e87f61acb9732e84);
+            
+        
+
+        rectangle_a719e857df87e94f5134955e89cb1627.bindPopup(popup_6b1fc1b0724fd86eb57b841f57b041cf)
+        ;
+
+        
+    
+    
+            var rectangle_b117cd9f6967a8e404b8cafa8c77bcbc = L.rectangle(
+                [[12.934999999999999, 80.235], [12.945, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_5e1acd1bef71fd1d39e959f1ff174918 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0d9bc1f7ef7ddc906f75de52be19ad8 = $(`<div id="html_e0d9bc1f7ef7ddc906f75de52be19ad8" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 24</div>`)[0];
+                popup_5e1acd1bef71fd1d39e959f1ff174918.setContent(html_e0d9bc1f7ef7ddc906f75de52be19ad8);
+            
+        
+
+        rectangle_b117cd9f6967a8e404b8cafa8c77bcbc.bindPopup(popup_5e1acd1bef71fd1d39e959f1ff174918)
+        ;
+
+        
+    
+    
+            var rectangle_8dc8ca2a3bf4f9910cb0a257ca4376a3 = L.rectangle(
+                [[12.934999999999999, 80.25500000000001], [12.945, 80.265]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c32d0e4adc45b6014e35cd67fa353e97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fbef1d620ddccf79d46a83a4af7e7122 = $(`<div id="html_fbef1d620ddccf79d46a83a4af7e7122" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 9</div>`)[0];
+                popup_c32d0e4adc45b6014e35cd67fa353e97.setContent(html_fbef1d620ddccf79d46a83a4af7e7122);
+            
+        
+
+        rectangle_8dc8ca2a3bf4f9910cb0a257ca4376a3.bindPopup(popup_c32d0e4adc45b6014e35cd67fa353e97)
+        ;
+
+        
+    
+    
+            var rectangle_ed830a14866ec6599064a8f82dd5d470 = L.rectangle(
+                [[12.945, 80.135], [12.955000000000002, 80.145]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_87ee9eb3c805d0b4224209e498828e7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f75b0e8054008800161599014027fdf6 = $(`<div id="html_f75b0e8054008800161599014027fdf6" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 22</div>`)[0];
+                popup_87ee9eb3c805d0b4224209e498828e7f.setContent(html_f75b0e8054008800161599014027fdf6);
+            
+        
+
+        rectangle_ed830a14866ec6599064a8f82dd5d470.bindPopup(popup_87ee9eb3c805d0b4224209e498828e7f)
+        ;
+
+        
+    
+    
+            var rectangle_a6a761cc4f86250eaebb4d2e96a6576b = L.rectangle(
+                [[12.945, 80.14500000000001], [12.955000000000002, 80.155]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_4c15bf28c865e6643798916c410da035 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ff215aa7f0bdab3221dccc0baf6e1c0 = $(`<div id="html_1ff215aa7f0bdab3221dccc0baf6e1c0" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 35</div>`)[0];
+                popup_4c15bf28c865e6643798916c410da035.setContent(html_1ff215aa7f0bdab3221dccc0baf6e1c0);
+            
+        
+
+        rectangle_a6a761cc4f86250eaebb4d2e96a6576b.bindPopup(popup_4c15bf28c865e6643798916c410da035)
+        ;
+
+        
+    
+    
+            var rectangle_d5beb95d19718ffe62e15c3c1c56373c = L.rectangle(
+                [[12.945, 80.25500000000001], [12.955000000000002, 80.265]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_58a080c4bc66df2bf92a0e3ac1025059 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26e91d14b0de84bb9edb0c8f821ca764 = $(`<div id="html_26e91d14b0de84bb9edb0c8f821ca764" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 57</div>`)[0];
+                popup_58a080c4bc66df2bf92a0e3ac1025059.setContent(html_26e91d14b0de84bb9edb0c8f821ca764);
+            
+        
+
+        rectangle_d5beb95d19718ffe62e15c3c1c56373c.bindPopup(popup_58a080c4bc66df2bf92a0e3ac1025059)
+        ;
+
+        
+    
+    
+            var rectangle_6e44dced42e1d28822c9fadf4bdbbb45 = L.rectangle(
+                [[12.955, 80.135], [12.965000000000002, 80.145]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_830f4b69f980022bfeffe59b035539c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b38ab59ba7d39210b30a5265b324e860 = $(`<div id="html_b38ab59ba7d39210b30a5265b324e860" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 3</div>`)[0];
+                popup_830f4b69f980022bfeffe59b035539c4.setContent(html_b38ab59ba7d39210b30a5265b324e860);
+            
+        
+
+        rectangle_6e44dced42e1d28822c9fadf4bdbbb45.bindPopup(popup_830f4b69f980022bfeffe59b035539c4)
+        ;
+
+        
+    
+    
+            var rectangle_4f59178884f9ea1d193441a52d76c376 = L.rectangle(
+                [[12.955, 80.14500000000001], [12.965000000000002, 80.155]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_50451575c2739f857cff568964227da7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af9614ac2d070e2c5871491673c19943 = $(`<div id="html_af9614ac2d070e2c5871491673c19943" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 13</div>`)[0];
+                popup_50451575c2739f857cff568964227da7.setContent(html_af9614ac2d070e2c5871491673c19943);
+            
+        
+
+        rectangle_4f59178884f9ea1d193441a52d76c376.bindPopup(popup_50451575c2739f857cff568964227da7)
+        ;
+
+        
+    
+    
+            var rectangle_7a7b8619dc6c3357d4557bb3a5ae9931 = L.rectangle(
+                [[12.955, 80.185], [12.965000000000002, 80.195]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_a293948b6088f6c217d84e177fe8b94b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b214fabaded427f93593216d20ad906 = $(`<div id="html_5b214fabaded427f93593216d20ad906" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 2</div>`)[0];
+                popup_a293948b6088f6c217d84e177fe8b94b.setContent(html_5b214fabaded427f93593216d20ad906);
+            
+        
+
+        rectangle_7a7b8619dc6c3357d4557bb3a5ae9931.bindPopup(popup_a293948b6088f6c217d84e177fe8b94b)
+        ;
+
+        
+    
+    
+            var rectangle_7bc7856b28c6f98a4476130a45cf49b3 = L.rectangle(
+                [[12.955, 80.19500000000001], [12.965000000000002, 80.205]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ee04ae5d34ed0c818b3b786377525f39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8feb4e8bcb8a380ab30004088c9e3824 = $(`<div id="html_8feb4e8bcb8a380ab30004088c9e3824" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 33</div>`)[0];
+                popup_ee04ae5d34ed0c818b3b786377525f39.setContent(html_8feb4e8bcb8a380ab30004088c9e3824);
+            
+        
+
+        rectangle_7bc7856b28c6f98a4476130a45cf49b3.bindPopup(popup_ee04ae5d34ed0c818b3b786377525f39)
+        ;
+
+        
+    
+    
+            var rectangle_a9598c440d27775244055a2561ab797e = L.rectangle(
+                [[12.955, 80.235], [12.965000000000002, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f44b43ebf515bfd6d61c3143fc468ce5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f44589726b467d43ef483594b23c865a = $(`<div id="html_f44589726b467d43ef483594b23c865a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 34</div>`)[0];
+                popup_f44b43ebf515bfd6d61c3143fc468ce5.setContent(html_f44589726b467d43ef483594b23c865a);
+            
+        
+
+        rectangle_a9598c440d27775244055a2561ab797e.bindPopup(popup_f44b43ebf515bfd6d61c3143fc468ce5)
+        ;
+
+        
+    
+    
+            var rectangle_c696c048760890485d9b2eb06178deb4 = L.rectangle(
+                [[12.955, 80.245], [12.965000000000002, 80.255]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_dd133351e94cea612a7c50cd9ebb0633 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2dfe80a84fd9fb6c57edd9d16fd6e17c = $(`<div id="html_2dfe80a84fd9fb6c57edd9d16fd6e17c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 16</div>`)[0];
+                popup_dd133351e94cea612a7c50cd9ebb0633.setContent(html_2dfe80a84fd9fb6c57edd9d16fd6e17c);
+            
+        
+
+        rectangle_c696c048760890485d9b2eb06178deb4.bindPopup(popup_dd133351e94cea612a7c50cd9ebb0633)
+        ;
+
+        
+    
+    
+            var rectangle_c5dcf50d49e9bd3759d7523de196dc5d = L.rectangle(
+                [[12.965, 80.135], [12.975000000000001, 80.145]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_066fec1d7c32632f46c9b4433788b7d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e539e88d41f2124123beac2102560c4b = $(`<div id="html_e539e88d41f2124123beac2102560c4b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 1</div>`)[0];
+                popup_066fec1d7c32632f46c9b4433788b7d7.setContent(html_e539e88d41f2124123beac2102560c4b);
+            
+        
+
+        rectangle_c5dcf50d49e9bd3759d7523de196dc5d.bindPopup(popup_066fec1d7c32632f46c9b4433788b7d7)
+        ;
+
+        
+    
+    
+            var rectangle_8b80e148ee89b695e2df90fdf07c96d4 = L.rectangle(
+                [[12.965, 80.14500000000001], [12.975000000000001, 80.155]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_5e2d291f7fa8c59adf407cdf573043a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fdd257799ea8ceda2102049baacbf0a2 = $(`<div id="html_fdd257799ea8ceda2102049baacbf0a2" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 37</div>`)[0];
+                popup_5e2d291f7fa8c59adf407cdf573043a4.setContent(html_fdd257799ea8ceda2102049baacbf0a2);
+            
+        
+
+        rectangle_8b80e148ee89b695e2df90fdf07c96d4.bindPopup(popup_5e2d291f7fa8c59adf407cdf573043a4)
+        ;
+
+        
+    
+    
+            var rectangle_a18ad72465847e2ddae09e04f9959b01 = L.rectangle(
+                [[12.965, 80.185], [12.975000000000001, 80.195]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_2d1450757f6f0e708ed15c9c0c918359 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b67ad7e8a69bb4fb617c974599623d4a = $(`<div id="html_b67ad7e8a69bb4fb617c974599623d4a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 1</div>`)[0];
+                popup_2d1450757f6f0e708ed15c9c0c918359.setContent(html_b67ad7e8a69bb4fb617c974599623d4a);
+            
+        
+
+        rectangle_a18ad72465847e2ddae09e04f9959b01.bindPopup(popup_2d1450757f6f0e708ed15c9c0c918359)
+        ;
+
+        
+    
+    
+            var rectangle_9b1694b041ccf018e8c996a1fd5bbe1b = L.rectangle(
+                [[12.965, 80.19500000000001], [12.975000000000001, 80.205]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_bdb20bc6d42b5e6801f9e08b2e0b1926 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b823a1c48543ce41e2eca22910578330 = $(`<div id="html_b823a1c48543ce41e2eca22910578330" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 12</div>`)[0];
+                popup_bdb20bc6d42b5e6801f9e08b2e0b1926.setContent(html_b823a1c48543ce41e2eca22910578330);
+            
+        
+
+        rectangle_9b1694b041ccf018e8c996a1fd5bbe1b.bindPopup(popup_bdb20bc6d42b5e6801f9e08b2e0b1926)
+        ;
+
+        
+    
+    
+            var rectangle_23e2a9e2d3f38ebc834de6b9ae34d62a = L.rectangle(
+                [[12.965, 80.215], [12.975000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_69d3b18321841d37e55bae9ecce8bddc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d10d546a30437c79f6742f42ebbd5c0 = $(`<div id="html_1d10d546a30437c79f6742f42ebbd5c0" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 26</div>`)[0];
+                popup_69d3b18321841d37e55bae9ecce8bddc.setContent(html_1d10d546a30437c79f6742f42ebbd5c0);
+            
+        
+
+        rectangle_23e2a9e2d3f38ebc834de6b9ae34d62a.bindPopup(popup_69d3b18321841d37e55bae9ecce8bddc)
+        ;
+
+        
+    
+    
+            var rectangle_b4cf2041ca1d72e5a92754ee93797475 = L.rectangle(
+                [[12.965, 80.235], [12.975000000000001, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ae442fb9f4c0e233669ff2ac844af4d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cd6c5b1ba35c58715a336a7f6542f773 = $(`<div id="html_cd6c5b1ba35c58715a336a7f6542f773" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 6</div>`)[0];
+                popup_ae442fb9f4c0e233669ff2ac844af4d5.setContent(html_cd6c5b1ba35c58715a336a7f6542f773);
+            
+        
+
+        rectangle_b4cf2041ca1d72e5a92754ee93797475.bindPopup(popup_ae442fb9f4c0e233669ff2ac844af4d5)
+        ;
+
+        
+    
+    
+            var rectangle_e93aa68cd5544b9e634515708533fc10 = L.rectangle(
+                [[12.965, 80.245], [12.975000000000001, 80.255]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_b4d51c39b14e23d5ae99af1edefab7ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3c812b6a5721b60bc9addb73fd362c6 = $(`<div id="html_e3c812b6a5721b60bc9addb73fd362c6" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 4</div>`)[0];
+                popup_b4d51c39b14e23d5ae99af1edefab7ca.setContent(html_e3c812b6a5721b60bc9addb73fd362c6);
+            
+        
+
+        rectangle_e93aa68cd5544b9e634515708533fc10.bindPopup(popup_b4d51c39b14e23d5ae99af1edefab7ca)
+        ;
+
+        
+    
+    
+            var rectangle_debbc05a4b077f630290686dfd9736da = L.rectangle(
+                [[12.975, 80.17500000000001], [12.985000000000001, 80.185]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ecd0893cfb64bfca39c402e0db54f6b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca5d63c07d227c85584129740a5a4369 = $(`<div id="html_ca5d63c07d227c85584129740a5a4369" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 14</div>`)[0];
+                popup_ecd0893cfb64bfca39c402e0db54f6b4.setContent(html_ca5d63c07d227c85584129740a5a4369);
+            
+        
+
+        rectangle_debbc05a4b077f630290686dfd9736da.bindPopup(popup_ecd0893cfb64bfca39c402e0db54f6b4)
+        ;
+
+        
+    
+    
+            var rectangle_db1e30afacbb885ac710a76784ab6af7 = L.rectangle(
+                [[12.975, 80.185], [12.985000000000001, 80.195]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_af6d6b7e5321ea053b9f2256e6e0f683 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38deb4d8a54dfd545699865dcd6328e0 = $(`<div id="html_38deb4d8a54dfd545699865dcd6328e0" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 12</div>`)[0];
+                popup_af6d6b7e5321ea053b9f2256e6e0f683.setContent(html_38deb4d8a54dfd545699865dcd6328e0);
+            
+        
+
+        rectangle_db1e30afacbb885ac710a76784ab6af7.bindPopup(popup_af6d6b7e5321ea053b9f2256e6e0f683)
+        ;
+
+        
+    
+    
+            var rectangle_531049da124fa4492e189460560e49e2 = L.rectangle(
+                [[12.975, 80.215], [12.985000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_cde760a50f65d87b3a02fc61275f98b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_270ce1820d71f822bd2036eeffa1e334 = $(`<div id="html_270ce1820d71f822bd2036eeffa1e334" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 26</div>`)[0];
+                popup_cde760a50f65d87b3a02fc61275f98b3.setContent(html_270ce1820d71f822bd2036eeffa1e334);
+            
+        
+
+        rectangle_531049da124fa4492e189460560e49e2.bindPopup(popup_cde760a50f65d87b3a02fc61275f98b3)
+        ;
+
+        
+    
+    
+            var rectangle_c7ce65c44e0834756a64d9c82dbe7e08 = L.rectangle(
+                [[12.975, 80.25500000000001], [12.985000000000001, 80.265]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_38c6f42d6745c9d44eb9d4d07744c52f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe400e84a341fa9ac45d88488c98b888 = $(`<div id="html_fe400e84a341fa9ac45d88488c98b888" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 37</div>`)[0];
+                popup_38c6f42d6745c9d44eb9d4d07744c52f.setContent(html_fe400e84a341fa9ac45d88488c98b888);
+            
+        
+
+        rectangle_c7ce65c44e0834756a64d9c82dbe7e08.bindPopup(popup_38c6f42d6745c9d44eb9d4d07744c52f)
+        ;
+
+        
+    
+    
+            var rectangle_4f5fa78515e30f603da927559d96c141 = L.rectangle(
+                [[12.985, 80.17500000000001], [12.995000000000001, 80.185]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_57a328f4ab3c84bb4a0c8404c0d75e3e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95e3655f43d724c5c5ec7d354a10540b = $(`<div id="html_95e3655f43d724c5c5ec7d354a10540b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 12</div>`)[0];
+                popup_57a328f4ab3c84bb4a0c8404c0d75e3e.setContent(html_95e3655f43d724c5c5ec7d354a10540b);
+            
+        
+
+        rectangle_4f5fa78515e30f603da927559d96c141.bindPopup(popup_57a328f4ab3c84bb4a0c8404c0d75e3e)
+        ;
+
+        
+    
+    
+            var rectangle_cba103208633bd532da0afc6765d3067 = L.rectangle(
+                [[12.985, 80.185], [12.995000000000001, 80.195]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_039530759b231d9f5ab49ff0dd0134e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ef8de3fc57b5301028cf1926d723ae4 = $(`<div id="html_2ef8de3fc57b5301028cf1926d723ae4" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 9</div>`)[0];
+                popup_039530759b231d9f5ab49ff0dd0134e5.setContent(html_2ef8de3fc57b5301028cf1926d723ae4);
+            
+        
+
+        rectangle_cba103208633bd532da0afc6765d3067.bindPopup(popup_039530759b231d9f5ab49ff0dd0134e5)
+        ;
+
+        
+    
+    
+            var rectangle_1325b776cc7163f15421bd88528ee342 = L.rectangle(
+                [[12.985, 80.25500000000001], [12.995000000000001, 80.265]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ea2b8a123ced6c1ba8ec36b03b056f6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f52d0cdb194517735a69b296bf4f4d7 = $(`<div id="html_8f52d0cdb194517735a69b296bf4f4d7" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 15</div>`)[0];
+                popup_ea2b8a123ced6c1ba8ec36b03b056f6d.setContent(html_8f52d0cdb194517735a69b296bf4f4d7);
+            
+        
+
+        rectangle_1325b776cc7163f15421bd88528ee342.bindPopup(popup_ea2b8a123ced6c1ba8ec36b03b056f6d)
+        ;
+
+        
+    
+    
+            var rectangle_e8d33931daeba6bbc8390f27c467a93d = L.rectangle(
+                [[12.895, 80.215], [12.905000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_b926648ff3d8a27ec8519eac79ad5b22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9ce797e38f022c00edc3147ccff7e7d5 = $(`<div id="html_9ce797e38f022c00edc3147ccff7e7d5" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 10</div>`)[0];
+                popup_b926648ff3d8a27ec8519eac79ad5b22.setContent(html_9ce797e38f022c00edc3147ccff7e7d5);
+            
+        
+
+        rectangle_e8d33931daeba6bbc8390f27c467a93d.bindPopup(popup_b926648ff3d8a27ec8519eac79ad5b22)
+        ;
+
+        
+    
+    
+            var rectangle_1ad52c14418af98d6d1f43ad8c6b6c96 = L.rectangle(
+                [[12.895, 80.22500000000001], [12.905000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c51f60a2efe77ea2f867ebc54e488215 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2484755f96c611e97b4205bf90e01960 = $(`<div id="html_2484755f96c611e97b4205bf90e01960" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 44</div>`)[0];
+                popup_c51f60a2efe77ea2f867ebc54e488215.setContent(html_2484755f96c611e97b4205bf90e01960);
+            
+        
+
+        rectangle_1ad52c14418af98d6d1f43ad8c6b6c96.bindPopup(popup_c51f60a2efe77ea2f867ebc54e488215)
+        ;
+
+        
+    
+    
+            var rectangle_75f95b2bc647a629ab44ff37f03b8313 = L.rectangle(
+                [[13.004999999999999, 80.215], [13.015, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ed64b30cd04c893f6637dc0cf60c4ac8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76573bc4f7efc1e252587839927a81fa = $(`<div id="html_76573bc4f7efc1e252587839927a81fa" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 34</div>`)[0];
+                popup_ed64b30cd04c893f6637dc0cf60c4ac8.setContent(html_76573bc4f7efc1e252587839927a81fa);
+            
+        
+
+        rectangle_75f95b2bc647a629ab44ff37f03b8313.bindPopup(popup_ed64b30cd04c893f6637dc0cf60c4ac8)
+        ;
+
+        
+    
+    
+            var rectangle_fc7025c3cbba84a8c348c6671fcbef27 = L.rectangle(
+                [[13.004999999999999, 80.22500000000001], [13.015, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_94252b28d4eb164460bb047d332648ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4882189809dd140af08f6363686248f2 = $(`<div id="html_4882189809dd140af08f6363686248f2" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 2</div>`)[0];
+                popup_94252b28d4eb164460bb047d332648ed.setContent(html_4882189809dd140af08f6363686248f2);
+            
+        
+
+        rectangle_fc7025c3cbba84a8c348c6671fcbef27.bindPopup(popup_94252b28d4eb164460bb047d332648ed)
+        ;
+
+        
+    
+    
+            var rectangle_5d11e87b1b1332f0947fc0528ecb53c5 = L.rectangle(
+                [[13.004999999999999, 80.245], [13.015, 80.255]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f5f14bcecafc6b55174e4714eee46c45 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab92be2121d127eb2e1db51ebce6f28b = $(`<div id="html_ab92be2121d127eb2e1db51ebce6f28b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 15</div>`)[0];
+                popup_f5f14bcecafc6b55174e4714eee46c45.setContent(html_ab92be2121d127eb2e1db51ebce6f28b);
+            
+        
+
+        rectangle_5d11e87b1b1332f0947fc0528ecb53c5.bindPopup(popup_f5f14bcecafc6b55174e4714eee46c45)
+        ;
+
+        
+    
+    
+            var rectangle_a2c7d98a12c69a7e8f2507723f90a135 = L.rectangle(
+                [[13.004999999999999, 80.25500000000001], [13.015, 80.265]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_1736e4706f47660bbc453ba892f84bd8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d6fc7a3c2327bbe167902d2f2d8a8de = $(`<div id="html_2d6fc7a3c2327bbe167902d2f2d8a8de" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 20</div>`)[0];
+                popup_1736e4706f47660bbc453ba892f84bd8.setContent(html_2d6fc7a3c2327bbe167902d2f2d8a8de);
+            
+        
+
+        rectangle_a2c7d98a12c69a7e8f2507723f90a135.bindPopup(popup_1736e4706f47660bbc453ba892f84bd8)
+        ;
+
+        
+    
+    
+            var rectangle_5bb6c8df740d96de63b5232182b21d2e = L.rectangle(
+                [[13.014999999999999, 80.215], [13.025, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_518f5e0259d5dec08c58816504cc0d19 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e6ff852efd93665053a569b821c43f3 = $(`<div id="html_1e6ff852efd93665053a569b821c43f3" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 30</div>`)[0];
+                popup_518f5e0259d5dec08c58816504cc0d19.setContent(html_1e6ff852efd93665053a569b821c43f3);
+            
+        
+
+        rectangle_5bb6c8df740d96de63b5232182b21d2e.bindPopup(popup_518f5e0259d5dec08c58816504cc0d19)
+        ;
+
+        
+    
+    
+            var rectangle_3061f2619cf741d3c1b7630fb4940274 = L.rectangle(
+                [[13.014999999999999, 80.22500000000001], [13.025, 80.235]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_9899e8afbc8c7804eafe70c443b5979d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac076f32538ecccb3123edc3f40626ab = $(`<div id="html_ac076f32538ecccb3123edc3f40626ab" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 26</div>`)[0];
+                popup_9899e8afbc8c7804eafe70c443b5979d.setContent(html_ac076f32538ecccb3123edc3f40626ab);
+            
+        
+
+        rectangle_3061f2619cf741d3c1b7630fb4940274.bindPopup(popup_9899e8afbc8c7804eafe70c443b5979d)
+        ;
+
+        
+    
+    
+            var rectangle_1a4f08d5ca7a8e418f39838e61989c26 = L.rectangle(
+                [[13.025, 80.14500000000001], [13.035000000000002, 80.155]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_0610a1e625023ae4b2b860417bd3e374 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7fe57ae304b3f22e94e3fa14f370343c = $(`<div id="html_7fe57ae304b3f22e94e3fa14f370343c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 10</div>`)[0];
+                popup_0610a1e625023ae4b2b860417bd3e374.setContent(html_7fe57ae304b3f22e94e3fa14f370343c);
+            
+        
+
+        rectangle_1a4f08d5ca7a8e418f39838e61989c26.bindPopup(popup_0610a1e625023ae4b2b860417bd3e374)
+        ;
+
+        
+    
+    
+            var rectangle_3b7798fe3858c121fae42ffc3fef5e86 = L.rectangle(
+                [[13.025, 80.155], [13.035000000000002, 80.16499999999999]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_b543ff91fdb4b77b57dd958bc01b60b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_08dbfb86cd915f955426b5d10300986a = $(`<div id="html_08dbfb86cd915f955426b5d10300986a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 10</div>`)[0];
+                popup_b543ff91fdb4b77b57dd958bc01b60b1.setContent(html_08dbfb86cd915f955426b5d10300986a);
+            
+        
+
+        rectangle_3b7798fe3858c121fae42ffc3fef5e86.bindPopup(popup_b543ff91fdb4b77b57dd958bc01b60b1)
+        ;
+
+        
+    
+    
+            var rectangle_f4de4b588db92e479d1ba7142229569a = L.rectangle(
+                [[13.025, 80.19500000000001], [13.035000000000002, 80.205]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_d784b8e1c0f0b4879d6b65116cbe1253 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8bf9795cdf99232b080572326b0e8aa = $(`<div id="html_c8bf9795cdf99232b080572326b0e8aa" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 24</div>`)[0];
+                popup_d784b8e1c0f0b4879d6b65116cbe1253.setContent(html_c8bf9795cdf99232b080572326b0e8aa);
+            
+        
+
+        rectangle_f4de4b588db92e479d1ba7142229569a.bindPopup(popup_d784b8e1c0f0b4879d6b65116cbe1253)
+        ;
+
+        
+    
+    
+            var rectangle_a496e294df15685d1f295ff2a83c7c8d = L.rectangle(
+                [[13.025, 80.20500000000001], [13.035000000000002, 80.215]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_3abadfdc8b3f6ec95ca84061335c957a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_170a3c4544500fe03d0cd54103951778 = $(`<div id="html_170a3c4544500fe03d0cd54103951778" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 13</div>`)[0];
+                popup_3abadfdc8b3f6ec95ca84061335c957a.setContent(html_170a3c4544500fe03d0cd54103951778);
+            
+        
+
+        rectangle_a496e294df15685d1f295ff2a83c7c8d.bindPopup(popup_3abadfdc8b3f6ec95ca84061335c957a)
+        ;
+
+        
+    
+    
+            var rectangle_8b4e4c178addf43c319205441ec73e2f = L.rectangle(
+                [[13.025, 80.215], [13.035000000000002, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_60b8bb39eb5993b4422d9d296969fe3c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_654800590d043b082c483ed5b3b8ac0a = $(`<div id="html_654800590d043b082c483ed5b3b8ac0a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 4</div>`)[0];
+                popup_60b8bb39eb5993b4422d9d296969fe3c.setContent(html_654800590d043b082c483ed5b3b8ac0a);
+            
+        
+
+        rectangle_8b4e4c178addf43c319205441ec73e2f.bindPopup(popup_60b8bb39eb5993b4422d9d296969fe3c)
+        ;
+
+        
+    
+    
+            var rectangle_c17fd626bdfb8d2e3f8fe9cc70fc0b05 = L.rectangle(
+                [[13.025, 80.22500000000001], [13.035000000000002, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_12e14662a504302ce3da08cd76823cbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8dd312dbf414289956e274c6b961eaec = $(`<div id="html_8dd312dbf414289956e274c6b961eaec" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 3</div>`)[0];
+                popup_12e14662a504302ce3da08cd76823cbe.setContent(html_8dd312dbf414289956e274c6b961eaec);
+            
+        
+
+        rectangle_c17fd626bdfb8d2e3f8fe9cc70fc0b05.bindPopup(popup_12e14662a504302ce3da08cd76823cbe)
+        ;
+
+        
+    
+    
+            var rectangle_be10a6849ab95f21f5e04e56289e307d = L.rectangle(
+                [[13.025, 80.25500000000001], [13.035000000000002, 80.265]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_14f616a5d05b9793712937651c53f4f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c76e39bccdd3e93be41cf4f68c3d28b = $(`<div id="html_0c76e39bccdd3e93be41cf4f68c3d28b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 34</div>`)[0];
+                popup_14f616a5d05b9793712937651c53f4f9.setContent(html_0c76e39bccdd3e93be41cf4f68c3d28b);
+            
+        
+
+        rectangle_be10a6849ab95f21f5e04e56289e307d.bindPopup(popup_14f616a5d05b9793712937651c53f4f9)
+        ;
+
+        
+    
+    
+            var rectangle_203c8233684844064aa2126156cdcafb = L.rectangle(
+                [[13.025, 80.265], [13.035000000000002, 80.27499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_b20c7ee14a2e99a45d0478880dee2e96 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d170efe68a7c44342efec61d11259fe = $(`<div id="html_7d170efe68a7c44342efec61d11259fe" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 4</div>`)[0];
+                popup_b20c7ee14a2e99a45d0478880dee2e96.setContent(html_7d170efe68a7c44342efec61d11259fe);
+            
+        
+
+        rectangle_203c8233684844064aa2126156cdcafb.bindPopup(popup_b20c7ee14a2e99a45d0478880dee2e96)
+        ;
+
+        
+    
+    
+            var rectangle_9dd60ad57bf9b3d5779d2aeaa5c8fcdd = L.rectangle(
+                [[13.035, 80.14500000000001], [13.045000000000002, 80.155]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_35a3a7b19b6b2b5ea333fc54ca5963f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a467328a7786f4d03a8dac6ee89b0b37 = $(`<div id="html_a467328a7786f4d03a8dac6ee89b0b37" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 8</div>`)[0];
+                popup_35a3a7b19b6b2b5ea333fc54ca5963f5.setContent(html_a467328a7786f4d03a8dac6ee89b0b37);
+            
+        
+
+        rectangle_9dd60ad57bf9b3d5779d2aeaa5c8fcdd.bindPopup(popup_35a3a7b19b6b2b5ea333fc54ca5963f5)
+        ;
+
+        
+    
+    
+            var rectangle_a143ae9893037b83d4332e86adf7fbf9 = L.rectangle(
+                [[13.035, 80.155], [13.045000000000002, 80.16499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_be0fb410395ee6fc2f9fbcbadb3f5114 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9595ed000d02352bf101a4234e826f87 = $(`<div id="html_9595ed000d02352bf101a4234e826f87" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 18</div>`)[0];
+                popup_be0fb410395ee6fc2f9fbcbadb3f5114.setContent(html_9595ed000d02352bf101a4234e826f87);
+            
+        
+
+        rectangle_a143ae9893037b83d4332e86adf7fbf9.bindPopup(popup_be0fb410395ee6fc2f9fbcbadb3f5114)
+        ;
+
+        
+    
+    
+            var rectangle_f2392305b9c9efa8154145c493a568d3 = L.rectangle(
+                [[13.035, 80.19500000000001], [13.045000000000002, 80.205]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_5e1895e0090ed18dce3b81621dcee62e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6df62cae8077cb19278bb8b3f30fef02 = $(`<div id="html_6df62cae8077cb19278bb8b3f30fef02" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 26</div>`)[0];
+                popup_5e1895e0090ed18dce3b81621dcee62e.setContent(html_6df62cae8077cb19278bb8b3f30fef02);
+            
+        
+
+        rectangle_f2392305b9c9efa8154145c493a568d3.bindPopup(popup_5e1895e0090ed18dce3b81621dcee62e)
+        ;
+
+        
+    
+    
+            var rectangle_fec7c02e49e0f57a77231db44c6f9879 = L.rectangle(
+                [[13.035, 80.20500000000001], [13.045000000000002, 80.215]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_4510632deedf1872f131b0252ce82933 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0a238409b1077be09b1b65f1a86ad8b = $(`<div id="html_a0a238409b1077be09b1b65f1a86ad8b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 20</div>`)[0];
+                popup_4510632deedf1872f131b0252ce82933.setContent(html_a0a238409b1077be09b1b65f1a86ad8b);
+            
+        
+
+        rectangle_fec7c02e49e0f57a77231db44c6f9879.bindPopup(popup_4510632deedf1872f131b0252ce82933)
+        ;
+
+        
+    
+    
+            var rectangle_034a7cd69900b4171df6f2ee511a7716 = L.rectangle(
+                [[13.035, 80.22500000000001], [13.045000000000002, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_1576651198d071c342f99c85b13b07c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1cb6c9a1a9187d28110ebe6b0baf96bc = $(`<div id="html_1cb6c9a1a9187d28110ebe6b0baf96bc" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 21</div>`)[0];
+                popup_1576651198d071c342f99c85b13b07c4.setContent(html_1cb6c9a1a9187d28110ebe6b0baf96bc);
+            
+        
+
+        rectangle_034a7cd69900b4171df6f2ee511a7716.bindPopup(popup_1576651198d071c342f99c85b13b07c4)
+        ;
+
+        
+    
+    
+            var rectangle_ab4004d151499f2eb49eab88073db51d = L.rectangle(
+                [[13.035, 80.235], [13.045000000000002, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f51a7ca408c2d593eef82e2daa8acf5f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d653389b859668992f9c8f30a51c3736 = $(`<div id="html_d653389b859668992f9c8f30a51c3736" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 19</div>`)[0];
+                popup_f51a7ca408c2d593eef82e2daa8acf5f.setContent(html_d653389b859668992f9c8f30a51c3736);
+            
+        
+
+        rectangle_ab4004d151499f2eb49eab88073db51d.bindPopup(popup_f51a7ca408c2d593eef82e2daa8acf5f)
+        ;
+
+        
+    
+    
+            var rectangle_f32b8cc52e419903b4a805c509abacdc = L.rectangle(
+                [[13.035, 80.25500000000001], [13.045000000000002, 80.265]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_22506c2ab6e56b16f8f25998c44fee9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f08cdc76946ed804a86897b1f0515b1d = $(`<div id="html_f08cdc76946ed804a86897b1f0515b1d" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 18</div>`)[0];
+                popup_22506c2ab6e56b16f8f25998c44fee9f.setContent(html_f08cdc76946ed804a86897b1f0515b1d);
+            
+        
+
+        rectangle_f32b8cc52e419903b4a805c509abacdc.bindPopup(popup_22506c2ab6e56b16f8f25998c44fee9f)
+        ;
+
+        
+    
+    
+            var rectangle_a2a0a80076017e862b6bf9f1cd0cda2e = L.rectangle(
+                [[13.035, 80.265], [13.045000000000002, 80.27499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_1e0aea6b8b1ea3fc9edbdfdbee9077ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e6788a30ac81f54516cb306f64b166d9 = $(`<div id="html_e6788a30ac81f54516cb306f64b166d9" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 4</div>`)[0];
+                popup_1e0aea6b8b1ea3fc9edbdfdbee9077ca.setContent(html_e6788a30ac81f54516cb306f64b166d9);
+            
+        
+
+        rectangle_a2a0a80076017e862b6bf9f1cd0cda2e.bindPopup(popup_1e0aea6b8b1ea3fc9edbdfdbee9077ca)
+        ;
+
+        
+    
+    
+            var rectangle_bdd493628664b79904806bd0b7453882 = L.rectangle(
+                [[13.045, 80.20500000000001], [13.055000000000001, 80.215]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_cb7a7b2373b961fad4eefec4c177f0fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afbd20ab76b4c33c3d95e4591c58333e = $(`<div id="html_afbd20ab76b4c33c3d95e4591c58333e" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 41</div>`)[0];
+                popup_cb7a7b2373b961fad4eefec4c177f0fe.setContent(html_afbd20ab76b4c33c3d95e4591c58333e);
+            
+        
+
+        rectangle_bdd493628664b79904806bd0b7453882.bindPopup(popup_cb7a7b2373b961fad4eefec4c177f0fe)
+        ;
+
+        
+    
+    
+            var rectangle_d732f560bfde5049deb1d00a1bd82ac4 = L.rectangle(
+                [[13.045, 80.215], [13.055000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_368a795e3a2172cb2de2915f357e632b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9137f4bc830e8e94ff45aa9a2d18a24a = $(`<div id="html_9137f4bc830e8e94ff45aa9a2d18a24a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 32</div>`)[0];
+                popup_368a795e3a2172cb2de2915f357e632b.setContent(html_9137f4bc830e8e94ff45aa9a2d18a24a);
+            
+        
+
+        rectangle_d732f560bfde5049deb1d00a1bd82ac4.bindPopup(popup_368a795e3a2172cb2de2915f357e632b)
+        ;
+
+        
+    
+    
+            var rectangle_c75f460a7ba1db72b63ccfed96b3f24e = L.rectangle(
+                [[13.045, 80.22500000000001], [13.055000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_076386d1a34e221b269a4c998fc39575 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de07f7f54b6392c0c1ea3e62ff9131fd = $(`<div id="html_de07f7f54b6392c0c1ea3e62ff9131fd" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 30</div>`)[0];
+                popup_076386d1a34e221b269a4c998fc39575.setContent(html_de07f7f54b6392c0c1ea3e62ff9131fd);
+            
+        
+
+        rectangle_c75f460a7ba1db72b63ccfed96b3f24e.bindPopup(popup_076386d1a34e221b269a4c998fc39575)
+        ;
+
+        
+    
+    
+            var rectangle_58c3503cce8aaa7476ac5748be325943 = L.rectangle(
+                [[13.045, 80.235], [13.055000000000001, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f60c916f56cf4bfde8c06f539a7f26e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e33d830d717e2ccc9cfb6470700886b6 = $(`<div id="html_e33d830d717e2ccc9cfb6470700886b6" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 14</div>`)[0];
+                popup_f60c916f56cf4bfde8c06f539a7f26e1.setContent(html_e33d830d717e2ccc9cfb6470700886b6);
+            
+        
+
+        rectangle_58c3503cce8aaa7476ac5748be325943.bindPopup(popup_f60c916f56cf4bfde8c06f539a7f26e1)
+        ;
+
+        
+    
+    
+            var rectangle_1bda84a23f3e770765a13793343f0541 = L.rectangle(
+                [[13.055, 80.20500000000001], [13.065000000000001, 80.215]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_b29c76e860f459171a86c118b2b00912 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aacd9b60f43ad0ce286feb5c491e8336 = $(`<div id="html_aacd9b60f43ad0ce286feb5c491e8336" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 10</div>`)[0];
+                popup_b29c76e860f459171a86c118b2b00912.setContent(html_aacd9b60f43ad0ce286feb5c491e8336);
+            
+        
+
+        rectangle_1bda84a23f3e770765a13793343f0541.bindPopup(popup_b29c76e860f459171a86c118b2b00912)
+        ;
+
+        
+    
+    
+            var rectangle_6e2fa6eb85e6f1101445237740d42e5e = L.rectangle(
+                [[13.055, 80.215], [13.065000000000001, 80.225]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_62bb39d57a8235c6834262673666a7c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8b631be6770d9feaf9e671896fa8920c = $(`<div id="html_8b631be6770d9feaf9e671896fa8920c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 4</div>`)[0];
+                popup_62bb39d57a8235c6834262673666a7c6.setContent(html_8b631be6770d9feaf9e671896fa8920c);
+            
+        
+
+        rectangle_6e2fa6eb85e6f1101445237740d42e5e.bindPopup(popup_62bb39d57a8235c6834262673666a7c6)
+        ;
+
+        
+    
+    
+            var rectangle_b1457bd87263232c1ed40c4b0077ac4f = L.rectangle(
+                [[13.055, 80.22500000000001], [13.065000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_36c04e4169d28ef9c83f775bd8b3d798 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3f092806f9a64c2b04c1a3974f103e8 = $(`<div id="html_d3f092806f9a64c2b04c1a3974f103e8" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 8</div>`)[0];
+                popup_36c04e4169d28ef9c83f775bd8b3d798.setContent(html_d3f092806f9a64c2b04c1a3974f103e8);
+            
+        
+
+        rectangle_b1457bd87263232c1ed40c4b0077ac4f.bindPopup(popup_36c04e4169d28ef9c83f775bd8b3d798)
+        ;
+
+        
+    
+    
+            var rectangle_df61ecb0a15da579f7e83ee406dde86a = L.rectangle(
+                [[13.055, 80.235], [13.065000000000001, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c9d9e88bd2f475621c884e93ca714ea8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a856b4b98863530c6ff513f3d5de6b14 = $(`<div id="html_a856b4b98863530c6ff513f3d5de6b14" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 47</div>`)[0];
+                popup_c9d9e88bd2f475621c884e93ca714ea8.setContent(html_a856b4b98863530c6ff513f3d5de6b14);
+            
+        
+
+        rectangle_df61ecb0a15da579f7e83ee406dde86a.bindPopup(popup_c9d9e88bd2f475621c884e93ca714ea8)
+        ;
+
+        
+    
+    
+            var rectangle_c2982606b7af248c53b7175645d02f72 = L.rectangle(
+                [[13.055, 80.245], [13.065000000000001, 80.255]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_56a952d436b65d3c30b093def71c2666 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5690e37ba26326dbc54f0d63cd10a41 = $(`<div id="html_b5690e37ba26326dbc54f0d63cd10a41" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 37</div>`)[0];
+                popup_56a952d436b65d3c30b093def71c2666.setContent(html_b5690e37ba26326dbc54f0d63cd10a41);
+            
+        
+
+        rectangle_c2982606b7af248c53b7175645d02f72.bindPopup(popup_56a952d436b65d3c30b093def71c2666)
+        ;
+
+        
+    
+    
+            var rectangle_d469d618169bb3626c6e8a65ccb9a750 = L.rectangle(
+                [[13.055, 80.25500000000001], [13.065000000000001, 80.265]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_8c203aebb9b9161bb7d42f16b1d8f58a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6fc33f77a7697457b6321b368dfa718 = $(`<div id="html_a6fc33f77a7697457b6321b368dfa718" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 41</div>`)[0];
+                popup_8c203aebb9b9161bb7d42f16b1d8f58a.setContent(html_a6fc33f77a7697457b6321b368dfa718);
+            
+        
+
+        rectangle_d469d618169bb3626c6e8a65ccb9a750.bindPopup(popup_8c203aebb9b9161bb7d42f16b1d8f58a)
+        ;
+
+        
+    
+    
+            var rectangle_d5b815eec454589b694fc83616ccc018 = L.rectangle(
+                [[13.065, 80.245], [13.075000000000001, 80.255]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_07ca67d45e9431c037a64854986ed71b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a457f8d02e0e4897af606622ee274bb = $(`<div id="html_8a457f8d02e0e4897af606622ee274bb" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 2</div>`)[0];
+                popup_07ca67d45e9431c037a64854986ed71b.setContent(html_8a457f8d02e0e4897af606622ee274bb);
+            
+        
+
+        rectangle_d5b815eec454589b694fc83616ccc018.bindPopup(popup_07ca67d45e9431c037a64854986ed71b)
+        ;
+
+        
+    
+    
+            var rectangle_3564f5db6de21ff6ab1e3a85d46639bd = L.rectangle(
+                [[13.065, 80.25500000000001], [13.075000000000001, 80.265]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_a07dbc2cf589c87353cda136fe8c5629 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dcc940086ed5c6291c5eb8f9986ef1f0 = $(`<div id="html_dcc940086ed5c6291c5eb8f9986ef1f0" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 49</div>`)[0];
+                popup_a07dbc2cf589c87353cda136fe8c5629.setContent(html_dcc940086ed5c6291c5eb8f9986ef1f0);
+            
+        
+
+        rectangle_3564f5db6de21ff6ab1e3a85d46639bd.bindPopup(popup_a07dbc2cf589c87353cda136fe8c5629)
+        ;
+
+        
+    
+    
+            var rectangle_f189b294506823d0d0d1c839c5890612 = L.rectangle(
+                [[13.065, 80.265], [13.075000000000001, 80.27499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_0d4a08710cab3f02a7e54c317dc1ad35 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_080ebe9a7d56fd0867eaec065d3da29c = $(`<div id="html_080ebe9a7d56fd0867eaec065d3da29c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 4</div>`)[0];
+                popup_0d4a08710cab3f02a7e54c317dc1ad35.setContent(html_080ebe9a7d56fd0867eaec065d3da29c);
+            
+        
+
+        rectangle_f189b294506823d0d0d1c839c5890612.bindPopup(popup_0d4a08710cab3f02a7e54c317dc1ad35)
+        ;
+
+        
+    
+    
+            var rectangle_cb6b43a1b20720931ede1a6efa44d602 = L.rectangle(
+                [[13.075, 80.20500000000001], [13.085, 80.215]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_01385c4125a198475c2639fe8c67c375 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f372037090980fff1169b48fd6e09d77 = $(`<div id="html_f372037090980fff1169b48fd6e09d77" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 26</div>`)[0];
+                popup_01385c4125a198475c2639fe8c67c375.setContent(html_f372037090980fff1169b48fd6e09d77);
+            
+        
+
+        rectangle_cb6b43a1b20720931ede1a6efa44d602.bindPopup(popup_01385c4125a198475c2639fe8c67c375)
+        ;
+
+        
+    
+    
+            var rectangle_40ba003905b99b3b6005bfbf24a6f03e = L.rectangle(
+                [[13.075, 80.25500000000001], [13.085, 80.265]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f253bbf4695a1d67337d8beced0d8ecc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19c1ee85815f025a780104589274b3a8 = $(`<div id="html_19c1ee85815f025a780104589274b3a8" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 14</div>`)[0];
+                popup_f253bbf4695a1d67337d8beced0d8ecc.setContent(html_19c1ee85815f025a780104589274b3a8);
+            
+        
+
+        rectangle_40ba003905b99b3b6005bfbf24a6f03e.bindPopup(popup_f253bbf4695a1d67337d8beced0d8ecc)
+        ;
+
+        
+    
+    
+            var rectangle_be197731668bd48cac901053d4f6f535 = L.rectangle(
+                [[13.075, 80.265], [13.085, 80.27499999999999]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f6a5b491ecec91f97fe2f2d3542ef2b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd283462998bd711427f8c9c565040da = $(`<div id="html_fd283462998bd711427f8c9c565040da" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 1</div>`)[0];
+                popup_f6a5b491ecec91f97fe2f2d3542ef2b1.setContent(html_fd283462998bd711427f8c9c565040da);
+            
+        
+
+        rectangle_be197731668bd48cac901053d4f6f535.bindPopup(popup_f6a5b491ecec91f97fe2f2d3542ef2b1)
+        ;
+
+        
+    
+    
+            var rectangle_2732745724edde1cd8a761b5d779cad8 = L.rectangle(
+                [[13.075, 80.275], [13.085, 80.285]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_9b81a2c465f15a64186b7dad6087a119 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8e8ad13e1e63aa635e6f3c72e05d57e = $(`<div id="html_e8e8ad13e1e63aa635e6f3c72e05d57e" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 13</div>`)[0];
+                popup_9b81a2c465f15a64186b7dad6087a119.setContent(html_e8e8ad13e1e63aa635e6f3c72e05d57e);
+            
+        
+
+        rectangle_2732745724edde1cd8a761b5d779cad8.bindPopup(popup_9b81a2c465f15a64186b7dad6087a119)
+        ;
+
+        
+    
+    
+            var rectangle_a8f33a297fabb758ad03656ff97c70fc = L.rectangle(
+                [[13.075, 80.28500000000001], [13.085, 80.295]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_fbf096b959485d755d85854455df6818 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28471042fb753716291d6d29366fa66a = $(`<div id="html_28471042fb753716291d6d29366fa66a" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 6</div>`)[0];
+                popup_fbf096b959485d755d85854455df6818.setContent(html_28471042fb753716291d6d29366fa66a);
+            
+        
+
+        rectangle_a8f33a297fabb758ad03656ff97c70fc.bindPopup(popup_fbf096b959485d755d85854455df6818)
+        ;
+
+        
+    
+    
+            var rectangle_032314351520eccf77c89d715726e7a6 = L.rectangle(
+                [[13.084999999999999, 80.20500000000001], [13.095, 80.215]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_02b2f42fcac2446fe274584fede2a23c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a8d753b90e439244f293bf12307e913b = $(`<div id="html_a8d753b90e439244f293bf12307e913b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 36</div>`)[0];
+                popup_02b2f42fcac2446fe274584fede2a23c.setContent(html_a8d753b90e439244f293bf12307e913b);
+            
+        
+
+        rectangle_032314351520eccf77c89d715726e7a6.bindPopup(popup_02b2f42fcac2446fe274584fede2a23c)
+        ;
+
+        
+    
+    
+            var rectangle_6a5b5c92c930fb2b47c4d041602d4a4f = L.rectangle(
+                [[13.084999999999999, 80.275], [13.095, 80.285]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_a16cc6408ebcd43753be70e52acb14d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e37bb3c4ae75b88232bfd64209d2ce1f = $(`<div id="html_e37bb3c4ae75b88232bfd64209d2ce1f" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 59</div>`)[0];
+                popup_a16cc6408ebcd43753be70e52acb14d2.setContent(html_e37bb3c4ae75b88232bfd64209d2ce1f);
+            
+        
+
+        rectangle_6a5b5c92c930fb2b47c4d041602d4a4f.bindPopup(popup_a16cc6408ebcd43753be70e52acb14d2)
+        ;
+
+        
+    
+    
+            var rectangle_77a94e74724a72c0f43eaacdf711e128 = L.rectangle(
+                [[13.084999999999999, 80.28500000000001], [13.095, 80.295]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_c8ebe2e46fd95fc4480c4f0de765f4f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b76d33b33f78ce6b8034c9fc01b3065 = $(`<div id="html_0b76d33b33f78ce6b8034c9fc01b3065" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 34</div>`)[0];
+                popup_c8ebe2e46fd95fc4480c4f0de765f4f7.setContent(html_0b76d33b33f78ce6b8034c9fc01b3065);
+            
+        
+
+        rectangle_77a94e74724a72c0f43eaacdf711e128.bindPopup(popup_c8ebe2e46fd95fc4480c4f0de765f4f7)
+        ;
+
+        
+    
+    
+            var rectangle_ced3589a2a87e705fce36bf43f89a916 = L.rectangle(
+                [[12.995, 80.215], [13.005, 80.225]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_caed1e53a7bdd410c3474f1a381cd01c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6244a2541f9caa6f8cdc5bbe3fc216f6 = $(`<div id="html_6244a2541f9caa6f8cdc5bbe3fc216f6" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 23</div>`)[0];
+                popup_caed1e53a7bdd410c3474f1a381cd01c.setContent(html_6244a2541f9caa6f8cdc5bbe3fc216f6);
+            
+        
+
+        rectangle_ced3589a2a87e705fce36bf43f89a916.bindPopup(popup_caed1e53a7bdd410c3474f1a381cd01c)
+        ;
+
+        
+    
+    
+            var rectangle_6c1aa5fe174f253d91e11c6b59e1b7a1 = L.rectangle(
+                [[12.995, 80.245], [13.005, 80.255]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_1555001980d3823ea7395cfde831faf7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a9a05e75e07f0669c850235914049be = $(`<div id="html_2a9a05e75e07f0669c850235914049be" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 5</div>`)[0];
+                popup_1555001980d3823ea7395cfde831faf7.setContent(html_2a9a05e75e07f0669c850235914049be);
+            
+        
+
+        rectangle_6c1aa5fe174f253d91e11c6b59e1b7a1.bindPopup(popup_1555001980d3823ea7395cfde831faf7)
+        ;
+
+        
+    
+    
+            var rectangle_2c60d4094fe558aa7aadcaf083554d4c = L.rectangle(
+                [[12.995, 80.25500000000001], [13.005, 80.265]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_d2cb94755c1bc1a1f917a1d3931d043f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c1f7c6e72737ab4ce74bcd6f9af975ba = $(`<div id="html_c1f7c6e72737ab4ce74bcd6f9af975ba" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 30</div>`)[0];
+                popup_d2cb94755c1bc1a1f917a1d3931d043f.setContent(html_c1f7c6e72737ab4ce74bcd6f9af975ba);
+            
+        
+
+        rectangle_2c60d4094fe558aa7aadcaf083554d4c.bindPopup(popup_d2cb94755c1bc1a1f917a1d3931d043f)
+        ;
+
+        
+    
+    
+            var rectangle_4f0a11c9dcce69fa756b9d1400de0167 = L.rectangle(
+                [[12.995, 80.265], [13.005, 80.27499999999999]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_56d2043dc58f53dbb0b342d4b2a456c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d84c5d8889fb229770536532a9a3f996 = $(`<div id="html_d84c5d8889fb229770536532a9a3f996" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 47</div>`)[0];
+                popup_56d2043dc58f53dbb0b342d4b2a456c5.setContent(html_d84c5d8889fb229770536532a9a3f996);
+            
+        
+
+        rectangle_4f0a11c9dcce69fa756b9d1400de0167.bindPopup(popup_56d2043dc58f53dbb0b342d4b2a456c5)
+        ;
+
+        
+    
+    
+            var rectangle_984274f1c37a7f78e67114d549dc8c1a = L.rectangle(
+                [[13.104999999999999, 80.09500000000001], [13.115, 80.105]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_3f181485a2818f0b2477d5635874f312 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_51f624ebbd442ce04e7fbed6554beef7 = $(`<div id="html_51f624ebbd442ce04e7fbed6554beef7" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 28</div>`)[0];
+                popup_3f181485a2818f0b2477d5635874f312.setContent(html_51f624ebbd442ce04e7fbed6554beef7);
+            
+        
+
+        rectangle_984274f1c37a7f78e67114d549dc8c1a.bindPopup(popup_3f181485a2818f0b2477d5635874f312)
+        ;
+
+        
+    
+    
+            var rectangle_edf0a8ef10c5ab8fb7b6d24cdc54dd20 = L.rectangle(
+                [[13.104999999999999, 80.105], [13.115, 80.115]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_761f0ebcd4b853e2f42eb7c02e25b813 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b63801cf2b6e98e9061b05e9570b46b8 = $(`<div id="html_b63801cf2b6e98e9061b05e9570b46b8" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 8</div>`)[0];
+                popup_761f0ebcd4b853e2f42eb7c02e25b813.setContent(html_b63801cf2b6e98e9061b05e9570b46b8);
+            
+        
+
+        rectangle_edf0a8ef10c5ab8fb7b6d24cdc54dd20.bindPopup(popup_761f0ebcd4b853e2f42eb7c02e25b813)
+        ;
+
+        
+    
+    
+            var rectangle_9655fdd79471c5a1a868fb995cdf4e5c = L.rectangle(
+                [[13.104999999999999, 80.14500000000001], [13.115, 80.155]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_dd39e5092897cacbd02954649b0326cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e71485ca173400c2cb1f66e712fc4ee = $(`<div id="html_0e71485ca173400c2cb1f66e712fc4ee" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 16</div>`)[0];
+                popup_dd39e5092897cacbd02954649b0326cc.setContent(html_0e71485ca173400c2cb1f66e712fc4ee);
+            
+        
+
+        rectangle_9655fdd79471c5a1a868fb995cdf4e5c.bindPopup(popup_dd39e5092897cacbd02954649b0326cc)
+        ;
+
+        
+    
+    
+            var rectangle_cbba1af0a3ebf647f806f0b0a3b64d10 = L.rectangle(
+                [[13.104999999999999, 80.155], [13.115, 80.16499999999999]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_5e7f17a514295fb6694cffda4c756db0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98bb6ccc99d703f22a2221dfa887218c = $(`<div id="html_98bb6ccc99d703f22a2221dfa887218c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 18</div>`)[0];
+                popup_5e7f17a514295fb6694cffda4c756db0.setContent(html_98bb6ccc99d703f22a2221dfa887218c);
+            
+        
+
+        rectangle_cbba1af0a3ebf647f806f0b0a3b64d10.bindPopup(popup_5e7f17a514295fb6694cffda4c756db0)
+        ;
+
+        
+    
+    
+            var rectangle_95e847cbf92da6e76fb610932c2e2c1c = L.rectangle(
+                [[13.104999999999999, 80.22500000000001], [13.115, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_8eeb6423fd7e74ba5c60e2aa2f76cb57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc76aa4da6b12189f962f7ef0d50259b = $(`<div id="html_dc76aa4da6b12189f962f7ef0d50259b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 13</div>`)[0];
+                popup_8eeb6423fd7e74ba5c60e2aa2f76cb57.setContent(html_dc76aa4da6b12189f962f7ef0d50259b);
+            
+        
+
+        rectangle_95e847cbf92da6e76fb610932c2e2c1c.bindPopup(popup_8eeb6423fd7e74ba5c60e2aa2f76cb57)
+        ;
+
+        
+    
+    
+            var rectangle_2a3da3a1ff77dc0928dfa9e798f1b4c1 = L.rectangle(
+                [[13.104999999999999, 80.235], [13.115, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_43e843c6c99b83a3c52db30276818bac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d81836f9a36567755ac33ddf2e680cdc = $(`<div id="html_d81836f9a36567755ac33ddf2e680cdc" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 7</div>`)[0];
+                popup_43e843c6c99b83a3c52db30276818bac.setContent(html_d81836f9a36567755ac33ddf2e680cdc);
+            
+        
+
+        rectangle_2a3da3a1ff77dc0928dfa9e798f1b4c1.bindPopup(popup_43e843c6c99b83a3c52db30276818bac)
+        ;
+
+        
+    
+    
+            var rectangle_0a0b4d64ba59ee758eac1000b62d2ef6 = L.rectangle(
+                [[13.104999999999999, 80.275], [13.115, 80.285]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_6dc3dbfcaa9577de0647c3d06002b327 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90f0384b19374a1988179a2ce096548f = $(`<div id="html_90f0384b19374a1988179a2ce096548f" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 7</div>`)[0];
+                popup_6dc3dbfcaa9577de0647c3d06002b327.setContent(html_90f0384b19374a1988179a2ce096548f);
+            
+        
+
+        rectangle_0a0b4d64ba59ee758eac1000b62d2ef6.bindPopup(popup_6dc3dbfcaa9577de0647c3d06002b327)
+        ;
+
+        
+    
+    
+            var rectangle_a15384b32a0891b3b42e2350bd783ce2 = L.rectangle(
+                [[13.104999999999999, 80.28500000000001], [13.115, 80.295]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_e53b65832def588ee8acc227cd30e017 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75b37e39b7183886b22fe75b42cd7f01 = $(`<div id="html_75b37e39b7183886b22fe75b42cd7f01" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 42</div>`)[0];
+                popup_e53b65832def588ee8acc227cd30e017.setContent(html_75b37e39b7183886b22fe75b42cd7f01);
+            
+        
+
+        rectangle_a15384b32a0891b3b42e2350bd783ce2.bindPopup(popup_e53b65832def588ee8acc227cd30e017)
+        ;
+
+        
+    
+    
+            var rectangle_c0612faf7c7ae4e9beaf5495074be76a = L.rectangle(
+                [[13.104999999999999, 80.295], [13.115, 80.30499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_6e5d071f0a4628ca55672e48a6faf78b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a69ca811d8e520091080af97eadca125 = $(`<div id="html_a69ca811d8e520091080af97eadca125" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 14</div>`)[0];
+                popup_6e5d071f0a4628ca55672e48a6faf78b.setContent(html_a69ca811d8e520091080af97eadca125);
+            
+        
+
+        rectangle_c0612faf7c7ae4e9beaf5495074be76a.bindPopup(popup_6e5d071f0a4628ca55672e48a6faf78b)
+        ;
+
+        
+    
+    
+            var rectangle_19039c34b858d0bb0f6a4790923090e2 = L.rectangle(
+                [[13.115, 80.09500000000001], [13.125000000000002, 80.105]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_fb4397f80f6348031839979bcb1efb4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f867a2b939494539908c3ca77b94a5c = $(`<div id="html_3f867a2b939494539908c3ca77b94a5c" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 22</div>`)[0];
+                popup_fb4397f80f6348031839979bcb1efb4b.setContent(html_3f867a2b939494539908c3ca77b94a5c);
+            
+        
+
+        rectangle_19039c34b858d0bb0f6a4790923090e2.bindPopup(popup_fb4397f80f6348031839979bcb1efb4b)
+        ;
+
+        
+    
+    
+            var rectangle_a902f460c2e546869defcaf93162b799 = L.rectangle(
+                [[13.115, 80.105], [13.125000000000002, 80.115]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f070ede4142d393e013f8f3f95e0665f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9fb720fbd40376eb93070e464bcc5601 = $(`<div id="html_9fb720fbd40376eb93070e464bcc5601" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 6</div>`)[0];
+                popup_f070ede4142d393e013f8f3f95e0665f.setContent(html_9fb720fbd40376eb93070e464bcc5601);
+            
+        
+
+        rectangle_a902f460c2e546869defcaf93162b799.bindPopup(popup_f070ede4142d393e013f8f3f95e0665f)
+        ;
+
+        
+    
+    
+            var rectangle_08931228dc12171b3c9342318966162f = L.rectangle(
+                [[13.115, 80.14500000000001], [13.125000000000002, 80.155]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f7f3b2ed81693d5fd8c448822c39b6eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_098f23c9f70d21d96d501176fce6f967 = $(`<div id="html_098f23c9f70d21d96d501176fce6f967" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 12</div>`)[0];
+                popup_f7f3b2ed81693d5fd8c448822c39b6eb.setContent(html_098f23c9f70d21d96d501176fce6f967);
+            
+        
+
+        rectangle_08931228dc12171b3c9342318966162f.bindPopup(popup_f7f3b2ed81693d5fd8c448822c39b6eb)
+        ;
+
+        
+    
+    
+            var rectangle_e6b38cee18e6016225fa807bcc970f1b = L.rectangle(
+                [[13.115, 80.155], [13.125000000000002, 80.16499999999999]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_237d93fe7765417631ee86f54d99daf4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44e0ab7b57b310dda72a85e510578c52 = $(`<div id="html_44e0ab7b57b310dda72a85e510578c52" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 13</div>`)[0];
+                popup_237d93fe7765417631ee86f54d99daf4.setContent(html_44e0ab7b57b310dda72a85e510578c52);
+            
+        
+
+        rectangle_e6b38cee18e6016225fa807bcc970f1b.bindPopup(popup_237d93fe7765417631ee86f54d99daf4)
+        ;
+
+        
+    
+    
+            var rectangle_246b7dabadfc5a5ef8cb734781c74d94 = L.rectangle(
+                [[13.115, 80.22500000000001], [13.125000000000002, 80.235]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_afdad3cf307945c8294df09820c1b039 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_961a9c557dfe0f8262701590a4c1087d = $(`<div id="html_961a9c557dfe0f8262701590a4c1087d" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 29</div>`)[0];
+                popup_afdad3cf307945c8294df09820c1b039.setContent(html_961a9c557dfe0f8262701590a4c1087d);
+            
+        
+
+        rectangle_246b7dabadfc5a5ef8cb734781c74d94.bindPopup(popup_afdad3cf307945c8294df09820c1b039)
+        ;
+
+        
+    
+    
+            var rectangle_8c6d62a869c37fb471b23f6fc4b359c6 = L.rectangle(
+                [[13.115, 80.235], [13.125000000000002, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_699f38e4e0a34f983d64ae5cc0df1b18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dcb403902f0acac3bb1911e82fe23db5 = $(`<div id="html_dcb403902f0acac3bb1911e82fe23db5" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 13</div>`)[0];
+                popup_699f38e4e0a34f983d64ae5cc0df1b18.setContent(html_dcb403902f0acac3bb1911e82fe23db5);
+            
+        
+
+        rectangle_8c6d62a869c37fb471b23f6fc4b359c6.bindPopup(popup_699f38e4e0a34f983d64ae5cc0df1b18)
+        ;
+
+        
+    
+    
+            var rectangle_7805ccf3dd20073c2c2b4c17ac1fd710 = L.rectangle(
+                [[13.115, 80.275], [13.125000000000002, 80.285]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_32d8a2c73e12ed2a6e1f8f6260e288d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc4ccb28d62010a43500bc334709f72e = $(`<div id="html_fc4ccb28d62010a43500bc334709f72e" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Medium<br><b>Crimes:</b> 20</div>`)[0];
+                popup_32d8a2c73e12ed2a6e1f8f6260e288d6.setContent(html_fc4ccb28d62010a43500bc334709f72e);
+            
+        
+
+        rectangle_7805ccf3dd20073c2c2b4c17ac1fd710.bindPopup(popup_32d8a2c73e12ed2a6e1f8f6260e288d6)
+        ;
+
+        
+    
+    
+            var rectangle_59ed9955298b5e7d7ae108a15cf72de3 = L.rectangle(
+                [[13.115, 80.28500000000001], [13.125000000000002, 80.295]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_323317bececd56f827055696dc702ba0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_014cb8ae1f08e1a4002cdc621ff331c3 = $(`<div id="html_014cb8ae1f08e1a4002cdc621ff331c3" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 21</div>`)[0];
+                popup_323317bececd56f827055696dc702ba0.setContent(html_014cb8ae1f08e1a4002cdc621ff331c3);
+            
+        
+
+        rectangle_59ed9955298b5e7d7ae108a15cf72de3.bindPopup(popup_323317bececd56f827055696dc702ba0)
+        ;
+
+        
+    
+    
+            var rectangle_c296c1b51ea0afaddb5839842dbd2e68 = L.rectangle(
+                [[13.135, 80.22500000000001], [13.145000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_f2a9c723b4cfc427ccf0bbbd4ac71f91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a32cedb42b7ed8b9db550afb0819dc1 = $(`<div id="html_0a32cedb42b7ed8b9db550afb0819dc1" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 4</div>`)[0];
+                popup_f2a9c723b4cfc427ccf0bbbd4ac71f91.setContent(html_0a32cedb42b7ed8b9db550afb0819dc1);
+            
+        
+
+        rectangle_c296c1b51ea0afaddb5839842dbd2e68.bindPopup(popup_f2a9c723b4cfc427ccf0bbbd4ac71f91)
+        ;
+
+        
+    
+    
+            var rectangle_248e83ac96db9c3e98ad0447f62679b0 = L.rectangle(
+                [[13.135, 80.235], [13.145000000000001, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_626992de1f8ff0b70f44f57e85900eaf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a20ef56efa7fed042e738b80fdc4b2d9 = $(`<div id="html_a20ef56efa7fed042e738b80fdc4b2d9" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 1</div>`)[0];
+                popup_626992de1f8ff0b70f44f57e85900eaf.setContent(html_a20ef56efa7fed042e738b80fdc4b2d9);
+            
+        
+
+        rectangle_248e83ac96db9c3e98ad0447f62679b0.bindPopup(popup_626992de1f8ff0b70f44f57e85900eaf)
+        ;
+
+        
+    
+    
+            var rectangle_0966ddf5d14c0fc37e9c103629311bc1 = L.rectangle(
+                [[13.145, 80.22500000000001], [13.155000000000001, 80.235]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_9f078b809d65f6e479a5cb1b08b8dc17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_000fb1073c9c40847f2cd6f951c2b139 = $(`<div id="html_000fb1073c9c40847f2cd6f951c2b139" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> High<br><b>Crimes:</b> 35</div>`)[0];
+                popup_9f078b809d65f6e479a5cb1b08b8dc17.setContent(html_000fb1073c9c40847f2cd6f951c2b139);
+            
+        
+
+        rectangle_0966ddf5d14c0fc37e9c103629311bc1.bindPopup(popup_9f078b809d65f6e479a5cb1b08b8dc17)
+        ;
+
+        
+    
+    
+            var rectangle_518685b14791ea1414879ac263c649e1 = L.rectangle(
+                [[13.145, 80.235], [13.155000000000001, 80.24499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_34dd88c28d65a1518e50feb1aba05d9b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b6dcfa34bb3008e6c8b9e0291d63abd1 = $(`<div id="html_b6dcfa34bb3008e6c8b9e0291d63abd1" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 7</div>`)[0];
+                popup_34dd88c28d65a1518e50feb1aba05d9b.setContent(html_b6dcfa34bb3008e6c8b9e0291d63abd1);
+            
+        
+
+        rectangle_518685b14791ea1414879ac263c649e1.bindPopup(popup_34dd88c28d65a1518e50feb1aba05d9b)
+        ;
+
+        
+    
+    
+            var rectangle_73e7eb32880638b7de9e4c1ffad57231 = L.rectangle(
+                [[13.094999999999999, 80.28500000000001], [13.105, 80.295]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_ab2ef8434e1054cd08e1086ffe0b18cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76355b842c0a8af5227d9beb3412f7ee = $(`<div id="html_76355b842c0a8af5227d9beb3412f7ee" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 10</div>`)[0];
+                popup_ab2ef8434e1054cd08e1086ffe0b18cf.setContent(html_76355b842c0a8af5227d9beb3412f7ee);
+            
+        
+
+        rectangle_73e7eb32880638b7de9e4c1ffad57231.bindPopup(popup_ab2ef8434e1054cd08e1086ffe0b18cf)
+        ;
+
+        
+    
+    
+            var rectangle_9a149101a2fb639ce6508dff5aa08644 = L.rectangle(
+                [[13.094999999999999, 80.295], [13.105, 80.30499999999999]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_72f9f85f7489283a8b1394f51f1e3e8c);
+        
+    
+        var popup_63fd3591a6134f6e79baef9e4596ec35 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59852ac14582590ba14917f890fb9d2b = $(`<div id="html_59852ac14582590ba14917f890fb9d2b" style="width: 100.0%; height: 100.0%;"><b>Risk Level:</b> Low<br><b>Crimes:</b> 3</div>`)[0];
+                popup_63fd3591a6134f6e79baef9e4596ec35.setContent(html_59852ac14582590ba14917f890fb9d2b);
+            
+        
+
+        rectangle_9a149101a2fb639ce6508dff5aa08644.bindPopup(popup_63fd3591a6134f6e79baef9e4596ec35)
+        ;
+
+        
+    
+</script>
+</html>
